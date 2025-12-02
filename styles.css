@@ -1,0 +1,230 @@
+/* * COURAGE TERMINAL STYLES
+ * Vibe: 90s Sci-Fi Horror, CRT, Nowhere.
+ */
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+:root {
+  --term-color: #39ff14; /* Toxic Green */
+  --term-bg: #000000;
+  --term-glow: 0 0 10px var(--term-color), 0 0 2px var(--term-color);
+  --scan-opacity: 0.15;
+  --flicker-intensity: 0.02;
+  --font-term: 'VT323', monospace; /* Retro Pixel Font */
+}
+
+/* --- MASTER OVERRIDES --- */
+
+body.courage-terminal-active {
+  background-color: var(--term-bg) !important;
+  color: var(--term-color) !important;
+  font-family: var(--font-term) !important;
+  font-size: 24px !important; /* Larger size for pixel font readability */
+  line-height: 1.2 !important;
+  text-shadow: var(--term-glow) !important;
+  overflow-x: hidden;
+  -webkit-font-smoothing: none !important; /* CRISP PIXELS */
+  -moz-osx-font-smoothing: grayscale !important;
+}
+
+/* Disable all native animations for immediate "type" feel */
+.courage-terminal-active * {
+  transition: none !important;
+  animation-duration: 0s !important;
+}
+
+/* Re-enable specific terminal animations */
+.courage-terminal-active body::after {
+    animation: crt-flicker 0.15s infinite !important;
+}
+
+/* CURSOR EFFECT - The "One by one" illusion */
+@keyframes term-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Target the very last text element in the model response to simulate a cursor */
+.courage-terminal-active .model-response-container:last-of-type p:last-child::after,
+.courage-terminal-active .model-response-container:last-of-type li:last-child::after,
+.courage-terminal-active .model-response-container:last-of-type code:last-child::after,
+.courage-terminal-active .model-response-container:last-of-type h1:last-child::after,
+.courage-terminal-active .model-response-container:last-of-type h2:last-child::after {
+    content: "█";
+    display: inline-block;
+    margin-left: 2px;
+    color: var(--term-color);
+    animation: term-blink 1s step-end infinite !important;
+    vertical-align: middle;
+}
+
+/* Hide modern UI layers */
+.courage-terminal-active main, 
+.courage-terminal-active navigation-rail,
+.courage-terminal-active .gmat-navigation-rail,
+.courage-terminal-active .conversation-container,
+.courage-terminal-active .input-area-container,
+.courage-terminal-active footer {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* --- INTELLIGENT FONT TARGETING --- */
+
+/* Apply terminal font to everything EXCEPT icon elements. */
+.courage-terminal-active :not([class*="material-symbols"]):not([class*="google-material"]):not([class*="mat-icon"]):not(i):not(svg):not(img) {
+  font-family: var(--font-term) !important;
+  letter-spacing: -0.5px !important;
+}
+
+/* Force icons to reset */
+.courage-terminal-active [class*="material-symbols"], 
+.courage-terminal-active [class*="google-material"],
+.courage-terminal-active [class*="mat-icon"],
+.courage-terminal-active i {
+  letter-spacing: normal !important;
+  font-weight: normal !important;
+  text-transform: none !important;
+  white-space: nowrap !important;
+  direction: ltr !important;
+}
+
+/* --- COMPONENT STYLING --- */
+
+/* Button Layout Fixes */
+.courage-terminal-active button {
+    margin: 0 4px !important;
+    min-width: 32px !important;
+    background: transparent !important;
+    border: none !important;
+    color: var(--term-color) !important;
+    text-transform: uppercase;
+    border-radius: 0 !important;
+    text-decoration: none !important;
+}
+
+.courage-terminal-active button:hover {
+  background: var(--term-color) !important;
+  color: black !important;
+  cursor: help;
+}
+
+/* Bubbles - BOXES REMOVED */
+.courage-terminal-active .user-query-container, 
+.courage-terminal-active .message-user {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--term-color) !important;
+  padding-left: 0 !important; /* Optional: aligns text better without box */
+}
+
+.courage-terminal-active .model-response-container, 
+.courage-terminal-active .message-model {
+  background: transparent !important; /* Ensure model side is also clear */
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--term-color) !important;
+}
+
+/* Inputs */
+.courage-terminal-active .rich-textarea, 
+.courage-terminal-active .text-input-field,
+.courage-terminal-active .input-area-container {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: var(--term-color) !important;
+  caret-color: var(--term-color) !important;
+}
+
+/* Placeholder styling to match */
+.courage-terminal-active .rich-textarea::placeholder, 
+.courage-terminal-active .text-input-field::placeholder {
+  color: var(--term-color) !important;
+  opacity: 0.5;
+}
+
+/* --- AGGRESSIVE STYLE STRIPPING --- */
+
+/* Nuke all backgrounds and borders within the conversation stream */
+.courage-terminal-active .conversation-container *,
+.courage-terminal-active .model-response-container *,
+.courage-terminal-active .user-query-container * {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Handle Code Blocks specifically to keep them readable but compliant */
+.courage-terminal-active code, 
+.courage-terminal-active pre {
+  background: transparent !important;
+  border: none !important;
+  color: var(--term-color) !important;
+  font-family: var(--font-term) !important;
+}
+
+/* Remove syntax highlighting colors */
+.courage-terminal-active pre span,
+.courage-terminal-active code span {
+  color: var(--term-color) !important;
+}
+
+/* Remove suggestion chips/pills borders/backgrounds */
+.courage-terminal-active .suggestion-chip,
+.courage-terminal-active .chip {
+  background: transparent !important;
+  border: 1px solid var(--term-color) !important; /* Keep minimal border for clickability? User said no outlines. */
+  border: none !important;
+  text-decoration: underline; /* Alternative to border */
+  color: var(--term-color) !important;
+}
+
+/* --- CRT EFFECTS LAYER --- */
+
+#courage-scanlines {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 99999;
+  opacity: var(--scan-opacity);
+}
+
+@keyframes crt-flicker {
+  0% { opacity: 0.97; }
+  5% { opacity: 0.95; }
+  10% { opacity: 0.9; }
+  15% { opacity: 0.95; }
+  20% { opacity: 0.99; }
+  50% { opacity: 0.9; }
+  55% { opacity: 0.95; }
+  60% { opacity: 0.99; }
+  90% { opacity: 0.94; }
+  100% { opacity: 0.98; }
+}
+
+body.courage-terminal-active::after {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: rgba(18, 16, 16, 0.1);
+  opacity: 0;
+  z-index: 99998;
+  pointer-events: none;
+  animation: crt-flicker 0.15s infinite;
+}
+
+#courage-vignette {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  box-shadow: 0 0 150px rgba(0,0,0,0.9) inset;
+  pointer-events: none;
+  z-index: 99997;
+}

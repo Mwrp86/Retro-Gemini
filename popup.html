@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Terminal Control</title>
+    <style>
+        body {
+            width: 300px;
+            background-color: #111;
+            color: #39ff14;
+            font-family: 'Courier New', monospace;
+            padding: 15px;
+            border: 2px solid #39ff14;
+        }
+        
+        h2 {
+            text-align: center;
+            text-transform: uppercase;
+            border-bottom: 1px dashed #39ff14;
+            padding-bottom: 10px;
+            margin-top: 0;
+            font-size: 1.2em;
+            letter-spacing: 2px;
+        }
+
+        .control-group {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        label { font-size: 0.9em; font-weight: bold; }
+
+        /* Custom Checkboxes */
+        input[type="checkbox"] {
+            accent-color: #39ff14;
+            cursor: pointer;
+        }
+
+        /* Color Pickers */
+        .color-options {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .color-btn {
+            width: 20px;
+            height: 20px;
+            border: 1px solid #fff;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        .color-btn.active { border: 2px solid white; transform: scale(1.2); }
+        .c-green { background: #39ff14; }
+        .c-amber { background: #ffb000; }
+        .c-cyan { background: #00ffff; }
+
+        /* Range Sliders */
+        input[type=range] {
+            width: 100px;
+            accent-color: #39ff14;
+        }
+
+        button#save {
+            width: 100%;
+            padding: 10px;
+            background: #39ff14;
+            color: black;
+            border: none;
+            font-weight: bold;
+            font-family: inherit;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        
+        button#save:hover { background: #fff; }
+
+        .status { font-size: 0.7em; text-align: center; margin-top: 5px; opacity: 0.7; }
+    </style>
+</head>
+<body>
+    <h2>System Access</h2>
+
+    <div class="control-group">
+        <label>TERMINAL MODE</label>
+        <input type="checkbox" id="enabled">
+    </div>
+
+    <div class="control-group">
+        <label>PHOSPHOR COLOR</label>
+        <div class="color-options">
+            <div class="color-btn c-green" data-color="#39ff14"></div>
+            <div class="color-btn c-amber" data-color="#ffb000"></div>
+            <div class="color-btn c-cyan" data-color="#00ffff"></div>
+        </div>
+    </div>
+
+    <div class="control-group">
+        <label>GLOW INTENSITY</label>
+        <input type="range" id="glow" min="0" max="20" value="10">
+    </div>
+
+    <div class="control-group">
+        <label>SCANLINES</label>
+        <input type="checkbox" id="scanlines">
+    </div>
+
+    <div class="control-group">
+        <label>MONITOR FLICKER</label>
+        <input type="checkbox" id="flicker">
+    </div>
+
+    <div style="border-top: 1px dashed #39ff14; margin: 10px 0;"></div>
+
+    <div class="control-group">
+        <label>KEYBOARD SFX</label>
+        <input type="checkbox" id="typingSound">
+    </div>
+
+    <div class="control-group">
+        <label>AMBIENT HUM</label>
+        <input type="checkbox" id="hum">
+    </div>
+
+    <div class="status" id="status">WAITING FOR INPUT...</div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
